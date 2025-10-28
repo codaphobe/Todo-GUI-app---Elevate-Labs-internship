@@ -58,7 +58,7 @@ public class TodoAppUI {
         table.getColumnModel().getColumn(0).setPreferredWidth(150);
         table.getColumnModel().getColumn(1).setPreferredWidth(150);
         table.getColumnModel().getColumn(2).setPreferredWidth(100);
-        table.getColumnModel().getColumn(3).setPreferredWidth(250);
+        table.getColumnModel().getColumn(3).setPreferredWidth(350);
         table.getColumnModel().getColumn(4).setPreferredWidth(150);
 
         table.getColumn("Action").setCellRenderer(new ButtonRenderer());
@@ -84,9 +84,9 @@ public class TodoAppUI {
                 if ("Completed".equalsIgnoreCase(status))
                     bgColor = new Color(198, 239, 206);
                 else if ("In Progress".equalsIgnoreCase(status))
-                    bgColor = new Color(255, 242, 204);
-                else if ("Pending".equalsIgnoreCase(status))
-                    bgColor = new Color(255, 199, 206);
+                    bgColor = new Color(255, 231, 132);
+                else if ("Not Started".equalsIgnoreCase(status))
+                    bgColor = new Color(253, 137, 152);
                 else
                     bgColor = Color.WHITE;
 
