@@ -49,7 +49,7 @@ public class TodoAppUI {
         tableModel = new DefaultTableModel(columnNames,0){
             @Override
             public boolean isCellEditable(int row,int column){
-                return column==4;
+                return column==1 || column==4;
             }
         };
 
@@ -64,6 +64,36 @@ public class TodoAppUI {
         table.getColumn("Action").setCellRenderer(new ButtonRenderer());
         table.getColumn("Action").setCellEditor(new ButtonEditor(new JCheckBox()));
 
+        // Add ComboBox editor for Status column
+        String[] statuses = {"Not Started", "In Progress", "Completed"};
+        JComboBox<String> statusComboBox = new JComboBox<>(statuses);
+        table.getColumnModel().getColumn(1).setCellEditor(new DefaultCellEditor(statusComboBox));
+
+        statusComboBox.addActionListener(e -> table.repaint());
+
+        table.setDefaultRenderer(Object.class, new TableCellRenderer() {
+            private DefaultTableCellRenderer defaultRenderer = new DefaultTableCellRenderer();
+
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                                                           boolean hasFocus, int row, int column) {
+                Component c = defaultRenderer.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                String status = (String) table.getValueAt(row, 1);
+
+                Color bgColor;
+                if ("Completed".equalsIgnoreCase(status))
+                    bgColor = new Color(198, 239, 206);
+                else if ("In Progress".equalsIgnoreCase(status))
+                    bgColor = new Color(255, 242, 204);
+                else if ("Pending".equalsIgnoreCase(status))
+                    bgColor = new Color(255, 199, 206);
+                else
+                    bgColor = Color.WHITE;
+
+                c.setBackground(bgColor);
+                return c;
+            }
+        });
 
         JScrollPane scrollPane = new JScrollPane(table);
 
